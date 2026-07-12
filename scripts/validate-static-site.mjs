@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 
 const root = path.resolve(import.meta.dirname, '..');
 const html = [];
@@ -48,3 +49,6 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(`Validated ${html.length} HTML files: all local links/assets resolve and JSON-LD parses.`);
+
+const seo = spawnSync(process.execPath, [path.join(import.meta.dirname, 'audit-seo.mjs')], { stdio: 'inherit' });
+if (seo.status !== 0) process.exit(seo.status ?? 1);
