@@ -1,783 +1,226 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-5JQXCE4WKS"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
       gtag('config', 'G-5JQXCE4WKS');
     </script>
-    
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- Security Headers -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com; frame-src 'self' https://apps.apple.com;">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com; frame-src 'self' https://apps.apple.com;">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
-    <meta name="description" content="Dreaming Above Labs - Turning ideas into intelligent, human-centered apps. Explore Calvin Warren's creative studio building meaningful tools that make life simpler, smarter, and more inspired.">
-    <meta name="keywords" content="Dreaming Above Labs, Calvin Warren, app developer, iOS apps, Revealed+, TypeTalk, SongSeed, CatalystIQ, Momentum, Seat Check, DownPath, Somnia Dreams, rideshare analytics, MBTI translator, songwriting, trading catalysts, habit tracker, EV navigation, dream journaling">
-    <meta name="author" content="Calvin Warren">
-    
-    <!-- Open Graph / Facebook -->
+    <title>Dreaming Above Labs — Intelligent, Human-Centered iOS Apps</title>
+    <meta name="description" content="Dreaming Above Labs builds thoughtful iOS apps including Revealed+, TypeTalk, SongSeed, and CatalystIQ—tools for rideshare drivers, communication, music, and markets.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://dreamingabovelabs.com/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Dreaming Above Labs - Intelligent, Human-Centered Apps">
-    <meta property="og:description" content="Turning ideas into intelligent, human-centered apps. A creative studio exploring the intersection of technology, psychology, and design.">
+    <meta property="og:title" content="Dreaming Above Labs — Intelligent, Human-Centered Apps">
+    <meta property="og:description" content="An independent iOS studio building Revealed+, TypeTalk, SongSeed, CatalystIQ, and more.">
+    <meta property="og:url" content="https://dreamingabovelabs.com/">
     <meta property="og:site_name" content="Dreaming Above Labs">
-    
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Dreaming Above Labs - Intelligent, Human-Centered Apps">
-    <meta name="twitter:description" content="Turning ideas into intelligent, human-centered apps. A creative studio exploring the intersection of technology, psychology, and design.">
-    
-    <title>Dreaming Above Labs - Intelligent, Human-Centered Apps</title>
-    
-    <!-- Performance: Preconnect to external domains -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Performance: Use font-display: swap for faster rendering -->
-    <!-- Note: SRI for Google Fonts is limited due to dynamic content serving -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" crossorigin="anonymous">
-    
-    <!-- Structured Data for SEO -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "Dreaming Above Labs",
-      "description": "Turning ideas into intelligent, human-centered apps",
-      "founder": {
-        "@type": "Person",
-        "name": "Calvin Warren"
-      },
-      "url": "https://dreamingabove.github.io",
-      "sameAs": [
-        "https://www.reddit.com/r/DreamingAboveLabs"
-      ]
-    }
-    </script>
-    <style>
-        /* CSS Variables for Dark/Light Mode */
-        :root {
-            /* Light Mode */
-            --bg-primary-light: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
-            --bg-secondary-light: rgba(255, 255, 255, 0.7);
-            --text-primary-light: #0a0a0f;
-            --text-secondary-light: #5a5d6b;
-            --accent-light: #00d4ff;
-            --accent-hover-light: #00b8e6;
-            --border-light: rgba(255, 255, 255, 0.3);
-            --shadow-light: rgba(0, 0, 0, 0.1);
-            
-            /* Dark Mode */
-            --bg-primary-dark: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%);
-            --bg-secondary-dark: rgba(255, 255, 255, 0.05);
-            --text-primary-dark: #f5f7fa;
-            --text-secondary-dark: #a0a3b0;
-            --accent-dark: #00d4ff;
-            --accent-hover-dark: #00e6ff;
-            --border-dark: rgba(255, 255, 255, 0.1);
-            --shadow-dark: rgba(0, 212, 255, 0.1);
-        }
-
-        /* Reset and Base Styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
-            line-height: 1.6;
-            min-height: 100vh;
-            padding: 20px;
-            background: var(--bg-primary-light);
-            color: var(--text-primary-light);
-            transition: background 0.5s ease, color 0.5s ease;
-            animation: fadeIn 0.6s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Dark Mode */
-        @media (prefers-color-scheme: dark) {
-            body {
-                background: var(--bg-primary-dark);
-                color: var(--text-primary-dark);
-            }
-        }
-
-        /* Container */
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-
-        /* Header */
-        header {
-            text-align: center;
-            margin-bottom: 80px;
-            animation: fadeIn 0.8s ease-out;
-            padding: 0 20px;
-        }
-
-        h1 {
-            font-size: 3rem;
-            font-weight: 700;
-            color: var(--text-primary-light);
-            margin-bottom: 20px;
-            letter-spacing: -1.2px;
-            line-height: 1.2;
-            transition: color 0.5s ease;
-            background: linear-gradient(135deg, var(--text-primary-light) 0%, var(--accent-light) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            h1 {
-                background: linear-gradient(135deg, var(--text-primary-dark) 0%, var(--accent-dark) 100%);
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-                background-clip: text;
-            }
-        }
-
-        .subtitle {
-            font-size: 1.25rem;
-            color: var(--text-secondary-light);
-            font-weight: 400;
-            transition: color 0.5s ease;
-            line-height: 1.6;
-            max-width: 600px;
-            margin: 0 auto;
-            letter-spacing: 0.2px;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .subtitle {
-                color: var(--text-secondary-dark);
-            }
-        }
-
-        /* Cards Container */
-        .cards-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 32px;
-            margin-bottom: 60px;
-        }
-
-        /* Glassmorphism Card Styles */
-        .app-card {
-            background: var(--bg-secondary-light);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border-radius: 20px;
-            padding: 32px;
-            border: 1px solid var(--border-light);
-            box-shadow: 0 8px 32px var(--shadow-light);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-            animation: fadeIn 1s ease-out;
-        }
-
-        .app-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, 
-                transparent, 
-                var(--accent-light), 
-                transparent);
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
-
-        .app-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 16px 48px var(--shadow-light);
-            border-color: var(--accent-light);
-        }
-
-        .app-card:hover::before {
-            opacity: 0.6;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .app-card {
-                background: var(--bg-secondary-dark);
-                border-color: var(--border-dark);
-                box-shadow: 0 8px 32px var(--shadow-dark);
-            }
-
-            .app-card:hover {
-                box-shadow: 0 16px 48px var(--shadow-dark);
-                border-color: var(--accent-dark);
-            }
-
-            .app-card::before {
-                background: linear-gradient(90deg, 
-                    transparent, 
-                    var(--accent-dark), 
-                    transparent);
-            }
-        }
-
-        /* App Icon Styles */
-        .app-icon-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 20px;
-            width: 100%;
-        }
-
-        .app-icon {
-            width: 80px;
-            height: 80px;
-            border-radius: 18px;
-            object-fit: contain;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .app-card:hover .app-icon {
-            transform: scale(1.05);
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .app-icon {
-                box-shadow: 0 4px 12px rgba(0, 212, 255, 0.1);
-            }
-        }
-
-        .app-card h2,
-        .app-card h3 {
-            font-size: 1.75rem;
-            font-weight: 600;
-            color: var(--text-primary-light);
-            margin-bottom: 20px;
-            letter-spacing: -0.5px;
-            transition: color 0.5s ease;
-        }
-
-        .app-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 12px;
-        }
-
-        .app-card p {
-            color: var(--text-secondary-light);
-            margin-bottom: 16px;
-            line-height: 1.6;
-            transition: color 0.5s ease;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .app-card h2,
-            .app-card h3 {
-                color: var(--text-primary-dark);
-            }
-
-            .app-card p {
-                color: var(--text-secondary-dark);
-            }
-        }
-
-        .app-card ul {
-            list-style: none;
-        }
-
-        .app-card li {
-            margin-bottom: 12px;
-        }
-
-        .app-card li:last-child {
-            margin-bottom: 0;
-        }
-
-        .app-card a {
-            display: inline-block;
-            color: var(--accent-light);
-            text-decoration: none;
-            font-size: 1rem;
-            font-weight: 500;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            padding: 4px 0;
-        }
-
-        .app-card a::after {
-            content: '';
-            position: absolute;
-            bottom: 2px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--accent-light);
-            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .app-card a:hover {
-            color: var(--accent-hover-light);
-            transform: translateX(4px);
-        }
-
-        .app-card a:hover::after {
-            width: 100%;
-        }
-
-        /* App Store Badge Styles */
-        .app-store-badge-container {
-            margin-bottom: 16px;
-        }
-
-        .app-store-badge-link {
-            display: inline-block;
-            text-decoration: none;
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .app-store-badge-link:hover {
-            transform: scale(1.05);
-        }
-
-        .app-store-badge-link::after {
-            display: none;
-        }
-
-        .app-store-badge {
-            height: 40px;
-            width: auto;
-            display: block;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .app-card a {
-                color: var(--accent-dark);
-            }
-
-            .app-card a::after {
-                background: var(--accent-dark);
-            }
-
-            .app-card a:hover {
-                color: var(--accent-hover-dark);
-            }
-        }
-
-        /* Content Sections */
-        section {
-            margin-bottom: 60px;
-            animation: fadeIn 1s ease-out;
-        }
-
-        section:last-of-type {
-            margin-bottom: 40px;
-        }
-
-        .intro-section,
-        .about-section,
-        .connect-section {
-            background: var(--bg-secondary-light);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border-radius: 20px;
-            padding: 32px;
-            border: 1px solid var(--border-light);
-            box-shadow: 0 8px 32px var(--shadow-light);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .intro-section,
-            .about-section,
-            .connect-section {
-                background: var(--bg-secondary-dark);
-                border-color: var(--border-dark);
-                box-shadow: 0 8px 32px var(--shadow-dark);
-            }
-        }
-
-        section h2 {
-            font-size: 2rem;
-            font-weight: 600;
-            color: var(--text-primary-light);
-            margin-bottom: 24px;
-            letter-spacing: -0.5px;
-            transition: color 0.5s ease;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            section h2 {
-                color: var(--text-primary-dark);
-            }
-        }
-
-        section p {
-            color: var(--text-secondary-light);
-            margin-bottom: 16px;
-            line-height: 1.7;
-            transition: color 0.5s ease;
-        }
-
-        section p:last-child {
-            margin-bottom: 0;
-        }
-
-        section strong {
-            color: var(--text-primary-light);
-            font-weight: 600;
-            transition: color 0.5s ease;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            section p {
-                color: var(--text-secondary-dark);
-            }
-
-            section strong {
-                color: var(--text-primary-dark);
-            }
-        }
-
-        .connect-links {
-            list-style: none;
-            padding: 0;
-            margin-top: 16px;
-        }
-
-        .connect-links li {
-            margin-bottom: 12px;
-            color: var(--text-secondary-light);
-            transition: color 0.5s ease;
-        }
-
-        .connect-links li:last-child {
-            margin-bottom: 0;
-        }
-
-        .connect-links strong {
-            color: var(--text-primary-light);
-            margin-right: 8px;
-            transition: color 0.5s ease;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            .connect-links li {
-                color: var(--text-secondary-dark);
-            }
-
-            .connect-links strong {
-                color: var(--text-primary-dark);
-            }
-        }
-
-        .projects-section {
-            margin-bottom: 60px;
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding-top: 40px;
-            border-top: 1px solid var(--border-light);
-            color: var(--text-secondary-light);
-            transition: all 0.5s ease;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            footer {
-                border-top-color: var(--border-dark);
-                color: var(--text-secondary-dark);
-            }
-        }
-
-        .last-updated {
-            font-size: 0.875rem;
-            margin-bottom: 12px;
-            font-weight: 400;
-        }
-
-        .copyright {
-            font-size: 0.875rem;
-            font-weight: 400;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .container {
-                padding: 20px 10px;
-            }
-
-            h1 {
-                font-size: 2.25rem;
-                letter-spacing: -0.8px;
-            }
-
-            .subtitle {
-                font-size: 1.125rem;
-            }
-
-            .cards-container {
-                grid-template-columns: 1fr;
-                gap: 24px;
-            }
-
-            .app-card {
-                padding: 24px;
-            }
-
-            .app-card h2,
-            .app-card h3 {
-                font-size: 1.5rem;
-            }
-
-            .app-icon {
-                width: 70px;
-                height: 70px;
-                border-radius: 16px;
-            }
-
-            .app-store-badge {
-                height: 35px;
-            }
-
-            section {
-                margin-bottom: 40px;
-            }
-
-            section h2 {
-                font-size: 1.75rem;
-            }
-
-            .intro-section,
-            .about-section,
-            .connect-section {
-                padding: 24px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            body {
-                padding: 10px;
-            }
-
-            h1 {
-                font-size: 2rem;
-                letter-spacing: -0.6px;
-            }
-
-            .subtitle {
-                font-size: 1rem;
-            }
-
-            .app-card {
-                padding: 20px;
-            }
-
-            .app-icon {
-                width: 60px;
-                height: 60px;
-                border-radius: 14px;
-            }
-
-            .app-store-badge {
-                height: 32px;
-            }
-
-            section h2 {
-                font-size: 1.5rem;
-            }
-
-            .intro-section,
-            .about-section,
-            .connect-section {
-                padding: 20px;
-            }
-        }
-    </style>
+    <meta name="twitter:title" content="Dreaming Above Labs — Intelligent, Human-Centered Apps">
+    <meta name="twitter:description" content="An independent iOS studio building Revealed+, TypeTalk, SongSeed, CatalystIQ, and more.">
+    <link rel="stylesheet" href="assets/app-landing.css">
+    <link rel="stylesheet" href="assets/home.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Dreaming Above Labs","description":"Turning ideas into intelligent, human-centered apps","url":"https://dreamingabovelabs.com/","founder":{"@type":"Person","name":"Calvin Warren"},"sameAs":["https://www.reddit.com/r/DreamingAboveLabs"]}</script>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Dreaming Above Labs</h1>
-            <p class="subtitle">Turning ideas into intelligent, human-centered apps.</p>
-        </header>
-
-        <main>
-            <!-- Introduction Section -->
-            <section class="intro-section">
-                <p>Dreaming Above Labs is the creative studio of Calvin Warren, a solo developer exploring the intersection of technology, psychology, and design.</p>
-                <p>From journaling tools that help you reflect to analytics apps that empower everyday work, each project is built with care, purpose, and a touch of wonder.</p>
-                <p>Here, you'll find Calvin's ongoing projects, experiments, and product launches, all connected by a shared goal: <strong>to build meaningful tools that make life simpler, smarter, and more inspired.</strong></p>
-            </section>
-
-            <!-- Current Projects Section -->
-            <section class="projects-section">
-                <h2>🧭 Current Projects</h2>
-                <div class="cards-container">
-                    <article class="app-card">
-                        <div class="app-icon-container">
-                            <img src="images/RevealedPlus.png" alt="Revealed+ app icon" class="app-icon" loading="lazy">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav">
+        <div class="wrap">
+            <a class="brand" href="./"><span>Dreaming Above Labs</span></a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="#apps">Apps</a>
+                <a href="#about">About</a>
+                <a class="pill" href="#apps">Explore apps</a>
+            </nav>
+        </div>
+    </header>
+    <main id="main">
+        <section class="hero hero-studio">
+            <div class="wrap">
+                <span class="eyebrow">Independent iOS studio</span>
+                <h1>Intelligent, <span class="gradient">human-centered</span> apps.</h1>
+                <p class="lede">Dreaming Above Labs is the creative studio of Calvin Warren—building thoughtful tools at the intersection of technology, psychology, and design.</p>
+            </div>
+        </section>
+        <section id="apps" class="apps-section">
+            <div class="wrap">
+                <span class="section-kicker">On the App Store</span>
+                <h2 class="section-title">Shipped apps</h2>
+                <p class="section-copy">Each project starts with a real workflow, then grows into a focused product with its own landing page, guides, and support.</p>
+                <div class="apps-grid">
+                    <article class="card app-card-home" style="--brand:#34d399;--brand2:#38bdf8;--glow:rgba(52,211,153,.16)">
+                        <div class="app-card-top">
+                            <img class="app-icon" src="revealedplus/assets/icon.jpg" alt="" width="74" height="74">
+                            <div>
+                                <span class="tag">Rideshare analytics</span>
+                                <h3>Revealed+</h3>
+                            </div>
                         </div>
-                        <h3>Revealed+</h3>
-                        <p>The ultimate rideshare analytics app that turns trip screenshots into performance insights.</p>
-                        <ul>
-                            <li class="app-store-badge-container">
-                                <a href="https://apps.apple.com/us/app/revealed-rideshare-analytics/id6743354980" target="_blank" rel="noopener noreferrer" class="app-store-badge-link">
-                                    <img src="images/App_Store_Badge.svg" alt="Download Revealed+ on the App Store" class="app-store-badge">
-                                </a>
-                            </li>
-                            <li><a href="revealedplus">Learn More</a></li>
-                            <li><a href="privacy_policy">Privacy Policy</a></li>
-                            <li><a href="terms_of_service">Terms of Service</a></li>
-                            <li><a href="support">Contact Support</a></li>
-                        </ul>
+                        <p>Turn Uber, Lyft, and gig-app screenshots into earnings, hourly-rate, pay-per-mile, and expense insights.</p>
+                        <div class="app-card-actions">
+                            <a class="button primary" href="revealedplus/">Learn more</a>
+                            <a href="https://apps.apple.com/us/app/revealed-gig-analytics/id6743354980" target="_blank" rel="noopener noreferrer"><img class="app-store-badge" src="images/App_Store_Badge.svg" alt="Download Revealed+ on the App Store"></a>
+                        </div>
+                        <nav class="app-card-links" aria-label="Revealed+ links">
+                            <a href="revealedplus/privacy/">Privacy</a>
+                            <a href="revealedplus/terms/">Terms</a>
+                            <a href="revealedplus/support/">Support</a>
+                        </nav>
                     </article>
-
-            <article class="app-card">
-                        <div class="app-icon-container">
-                            <img src="images/TypeTalk.png" alt="TypeTalk app icon" class="app-icon" loading="lazy">
+                    <article class="card app-card-home" style="--brand:#60a5fa;--brand2:#f472b6;--glow:rgba(96,165,250,.16)">
+                        <div class="app-card-top">
+                            <img class="app-icon" src="typetalk/assets/icon.jpg" alt="" width="74" height="74">
+                            <div>
+                                <span class="tag">MBTI communication</span>
+                                <h3>TypeTalk</h3>
+                            </div>
                         </div>
-                        <h3>TypeTalk</h3>
-                        <p>An MBTI-powered translator that helps people communicate across personality types.</p>
-                <ul>
-                    <li class="app-store-badge-container">
-                        <a href="https://apps.apple.com/us/app/typetalk/id6753960770" target="_blank" rel="noopener noreferrer" class="app-store-badge-link">
-                            <img src="images/App_Store_Badge.svg" alt="Download TypeTalk on the App Store" class="app-store-badge">
-                        </a>
-                    </li>
-                    <li><a href="typetalk">Learn More</a></li>
-                    <li><a href="typetalk_privacy_policy">Privacy Policy</a></li>
-                    <li><a href="typetalk_terms_of_service">Terms of Service</a></li>
-                    <li><a href="typetalk_support">Contact Support</a></li>
-                </ul>
-            </article>
-
-            <article class="app-card">
-                        <div class="app-icon-container">
-                            <img src="images/SongSeed.png" alt="SongSeed app icon" class="app-icon" loading="lazy">
+                        <p>Rewrite texts and emails for any of the 16 MBTI types so your message lands with clarity, empathy, and intent.</p>
+                        <div class="app-card-actions">
+                            <a class="button primary" href="typetalk/">Learn more</a>
+                            <a href="https://apps.apple.com/us/app/typetalk/id6753960770" target="_blank" rel="noopener noreferrer"><img class="app-store-badge" src="images/App_Store_Badge.svg" alt="Download TypeTalk on the App Store"></a>
                         </div>
-                        <h3>SongSeed</h3>
-                        <p>An iOS app for songwriters and producers—analyze songs to surface a track’s creative DNA, then grow new ideas from lyrics to production prompts.</p>
-                        <ul>
-                            <li class="app-store-badge-container">
-                                <a href="https://apps.apple.com/app/id6761668566" target="_blank" rel="noopener noreferrer" class="app-store-badge-link">
-                                    <img src="images/App_Store_Badge.svg" alt="Download SongSeed on the App Store" class="app-store-badge">
-                                </a>
-                            </li>
-                            <li><a href="songseed/">Learn More</a></li>
-                            <li><a href="songseed/privacy/">Privacy Policy</a></li>
-                            <li><a href="songseed/terms/">Terms of Service</a></li>
-                            <li><a href="songseed/support/">Contact Support</a></li>
-                        </ul>
+                        <nav class="app-card-links" aria-label="TypeTalk links">
+                            <a href="typetalk_privacy_policy/">Privacy</a>
+                            <a href="typetalk_terms_of_service/">Terms</a>
+                            <a href="typetalk_support/">Support</a>
+                        </nav>
                     </article>
-
-            <article class="app-card">
-                        <div class="app-icon-container">
-                            <img src="images/CatalystIQ.png" alt="CatalystIQ app icon" class="app-icon" loading="lazy">
+                    <article class="card app-card-home" style="--brand:#f59e0b;--brand2:#fb7185;--glow:rgba(245,158,11,.16)">
+                        <div class="app-card-top">
+                            <img class="app-icon" src="songseed/assets/icon.jpg" alt="" width="74" height="74">
+                            <div>
+                                <span class="tag">Song analysis</span>
+                                <h3>SongSeed</h3>
+                            </div>
                         </div>
-                        <h3>CatalystIQ</h3>
-                        <p>AI-powered catalyst intelligence—score market-moving news and SEC filings, track halts, and (with Plus) get Catalyst Scan, a watchlist, and push alerts.</p>
-                        <ul>
-                            <li class="app-store-badge-container">
-                                <a href="https://apps.apple.com/us/app/catalystiq/id6777610088" target="_blank" rel="noopener noreferrer" class="app-store-badge-link">
-                                    <img src="images/App_Store_Badge.svg" alt="Download CatalystIQ on the App Store" class="app-store-badge">
-                                </a>
-                            </li>
-                            <li><a href="catalystiq/">Learn More</a></li>
-                            <li><a href="catalystiq/privacy/">Privacy Policy</a></li>
-                            <li><a href="catalystiq/terms/">Terms of Service</a></li>
-                            <li><a href="catalystiq/support/">Contact Support</a></li>
-                        </ul>
+                        <p>Analyze reference tracks for structure, mood, and production—then grow original songwriting and production direction.</p>
+                        <div class="app-card-actions">
+                            <a class="button primary" href="songseed/">Learn more</a>
+                            <a href="https://apps.apple.com/us/app/songseed/id6761668566" target="_blank" rel="noopener noreferrer"><img class="app-store-badge" src="images/App_Store_Badge.svg" alt="Download SongSeed on the App Store"></a>
+                        </div>
+                        <nav class="app-card-links" aria-label="SongSeed links">
+                            <a href="songseed/privacy/">Privacy</a>
+                            <a href="songseed/terms/">Terms</a>
+                            <a href="songseed/support/">Support</a>
+                        </nav>
                     </article>
-
-            <article class="app-card">
-                        <div class="app-icon-container">
-                            <div style="width: 80px; height: 80px; border-radius: 18px; background: linear-gradient(135deg, #ff00ff 0%, #9d00ff 50%, #00ffff 100%); display: flex; align-items: center; justify-content: center; font-size: 40px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);">📍</div>
+                    <article class="card app-card-home" style="--brand:#a78bfa;--brand2:#22d3ee;--glow:rgba(167,139,250,.16)">
+                        <div class="app-card-top">
+                            <img class="app-icon" src="catalystiq/assets/icon.jpg" alt="" width="74" height="74">
+                            <div>
+                                <span class="tag">Market catalysts</span>
+                                <h3>CatalystIQ</h3>
+                            </div>
                         </div>
-                        <h3>Let's Hang</h3>
-                        <p>A spontaneous meetup app where you create short-lived, location-based events called Hangs. Share where you are with friends and invite them to join you in real life.</p>
-                        <ul>
-                            <li><a href="letshang">Learn More</a></li>
-                            <li><a href="letshang_privacy_policy">Privacy Policy</a></li>
-                            <li><a href="letshang_terms_of_service">Terms of Service</a></li>
-                            <li><a href="letshang_support">Contact Support</a></li>
-                        </ul>
-                    </article>
-
-            <article class="app-card">
-                        <div class="app-icon-container">
-                            <img src="images/Momentum.png" alt="Momentum app icon" class="app-icon" loading="lazy">
+                        <p>Score market-moving news and SEC filings, track halts, and research catalyst-driven moves with source-grounded context.</p>
+                        <div class="app-card-actions">
+                            <a class="button primary" href="catalystiq/">Learn more</a>
+                            <a href="https://apps.apple.com/us/app/catalystiq/id6777610088" target="_blank" rel="noopener noreferrer"><img class="app-store-badge" src="images/App_Store_Badge.svg" alt="Download CatalystIQ on the App Store"></a>
                         </div>
-                        <h3>Momentum</h3>
-                        <p>A habit and reflection tracker that blends physical, mental, and spiritual growth.</p>
-                        <ul>
-                            <li><a href="https://testflight.apple.com/join/UEh8UeZP" target="_blank" rel="noopener noreferrer">Join Beta on TestFlight</a></li>
-                        </ul>
-                    </article>
-
-                    <article class="app-card">
-                        <div class="app-icon-container">
-                            <img src="images/SeatCheck.png" alt="SeatCheck app icon" class="app-icon" loading="lazy">
-                        </div>
-                        <h3>SeatCheck</h3>
-                        <p>SeatCheck is an iOS app designed to help users avoid leaving personal belongings behind in places like rideshares, cafés, theaters, or workspaces.</p>
-                    </article>
-
-                    <article class="app-card">
-                        <div class="app-icon-container">
-                            <img src="images/DownPath.png" alt="DownPath app icon" class="app-icon" loading="lazy">
-                        </div>
-                        <h3>DownPath</h3>
-                        <p>A navigation app that helps EV drivers find routes optimized for downhill driving and energy recovery.</p>
-                    </article>
-
-                    <article class="app-card">
-                        <div class="app-icon-container">
-                            <img src="images/SomniaDreams.png" alt="Somnia Dreams app icon" class="app-icon" loading="lazy">
-                        </div>
-                        <h3>Somnia Dreams</h3>
-                        <p>A dream journaling and analysis app that helps users record, interpret, and reflect on their dreams through guided prompts and symbolic insights. Designed to bring clarity to the subconscious and spark creative inspiration.</p>
+                        <nav class="app-card-links" aria-label="CatalystIQ links">
+                            <a href="catalystiq/privacy/">Privacy</a>
+                            <a href="catalystiq/terms/">Terms</a>
+                            <a href="catalystiq/support/">Support</a>
+                        </nav>
                     </article>
                 </div>
-            </section>
-
-            <!-- About Calvin Section -->
-            <section class="about-section">
-                <h2>✨ About Calvin</h2>
-                <p>Calvin Warren is an independent app developer, designer, and writer building tools under the Dreaming Above brand.</p>
-                <p>His work blends technical precision with emotional intelligence, creating digital products that feel both smart and human.</p>
-                <p>When he isn't coding or designing, he's exploring creative writing, sound, and spiritual reflection.</p>
-            </section>
-        </main>
-
-        <footer>
-            <p class="last-updated">Last Updated: January 2025</p>
-            <p class="copyright">&copy; 2025 Dreaming Above Labs. All rights reserved.</p>
-        </footer>
-    </div>
+                <div class="section-spacer">
+                    <span class="section-kicker">In the lab</span>
+                    <h2 class="section-title">More projects</h2>
+                    <p class="section-copy">Experiments and products in progress across social, wellness, EV navigation, and creative reflection.</p>
+                </div>
+                <div class="apps-grid apps-grid-secondary">
+                    <article class="card app-card-home">
+                        <div class="app-card-top">
+                            <div class="app-icon" style="display:grid;place-items:center;background:linear-gradient(135deg,#ff00ff,#9d00ff,#00ffff);font-size:2rem" aria-hidden="true">📍</div>
+                            <div>
+                                <span class="tag">Social</span>
+                                <h3>Let's Hang</h3>
+                            </div>
+                        </div>
+                        <p>Create short-lived, location-based meetups and invite friends to join you in real life.</p>
+                        <nav class="app-card-links" aria-label="Let's Hang links">
+                            <a href="letshang/">Learn more</a>
+                            <a href="letshang_privacy_policy/">Privacy</a>
+                            <a href="letshang_terms_of_service/">Terms</a>
+                            <a href="letshang_support/">Support</a>
+                        </nav>
+                    </article>
+                    <article class="card app-card-home">
+                        <div class="app-card-top">
+                            <img class="app-icon" src="images/Momentum.png" alt="" width="74" height="74">
+                            <div>
+                                <span class="tag">Wellness</span>
+                                <h3>Momentum</h3>
+                            </div>
+                        </div>
+                        <p>A habit and reflection tracker blending physical, mental, and spiritual growth.</p>
+                        <nav class="app-card-links" aria-label="Momentum links">
+                            <a href="https://testflight.apple.com/join/UEh8UeZP" target="_blank" rel="noopener noreferrer">Join TestFlight beta</a>
+                        </nav>
+                    </article>
+                    <article class="card app-card-home">
+                        <div class="app-card-top">
+                            <img class="app-icon" src="images/SeatCheck.png" alt="" width="74" height="74">
+                            <div>
+                                <span class="tag">Reminders</span>
+                                <h3>SeatCheck</h3>
+                            </div>
+                        </div>
+                        <p>Helps you avoid leaving personal belongings behind in rideshares, cafés, theaters, and workspaces.</p>
+                    </article>
+                    <article class="card app-card-home">
+                        <div class="app-card-top">
+                            <img class="app-icon" src="images/DownPath.png" alt="" width="74" height="74">
+                            <div>
+                                <span class="tag">EV navigation</span>
+                                <h3>DownPath</h3>
+                            </div>
+                        </div>
+                        <p>Navigation for EV drivers focused on downhill routes and energy recovery.</p>
+                    </article>
+                    <article class="card app-card-home">
+                        <div class="app-card-top">
+                            <img class="app-icon" src="images/SomniaDreams.png" alt="" width="74" height="74">
+                            <div>
+                                <span class="tag">Dream journaling</span>
+                                <h3>Somnia Dreams</h3>
+                            </div>
+                        </div>
+                        <p>Record, interpret, and reflect on dreams through guided prompts and symbolic insights.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section id="about" class="cta">
+            <div class="wrap cta-box about-panel">
+                <span class="section-kicker">About Calvin</span>
+                <h2 class="section-title">Built with care, purpose, and a touch of wonder.</h2>
+                <p>Calvin Warren is an independent developer, designer, and writer building tools under the Dreaming Above brand. His work blends technical precision with emotional intelligence—products that feel both smart and human.</p>
+                <p>When he is not coding or designing, he explores creative writing, sound, and spiritual reflection.</p>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="wrap">
+            <div>
+                <strong>Dreaming Above Labs</strong>
+                <p class="legal-note">Turning ideas into intelligent, human-centered apps.</p>
+            </div>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="https://www.reddit.com/r/DreamingAboveLabs" target="_blank" rel="noopener noreferrer">Reddit</a>
+                <a href="#main">Back to top</a>
+            </nav>
+        </div>
+    </footer>
 </body>
 </html>
