@@ -1,0 +1,19 @@
+{
+  "name": "Dreaming Above Labs",
+  "short_name": "Dreaming Above",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "theme_color": "#080A2B",
+  "background_color": "#080A2B",
+  "display": "standalone"
+}
