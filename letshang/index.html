@@ -284,6 +284,31 @@
             text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
         }
 
+        .home-button {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            z-index: 10;
+            display: inline-flex;
+            align-items: center;
+            min-height: 42px;
+            padding: 0 16px;
+            border: 1px solid rgba(0, 212, 255, 0.45);
+            border-radius: 999px;
+            background: rgba(10, 10, 15, 0.78);
+            backdrop-filter: blur(12px);
+            color: var(--text-primary);
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: var(--shadow-neon);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .home-button:hover {
+            transform: translateY(-2px);
+            border-color: var(--neon-cyan);
+        }
+
         /* Responsive Design */
         @media (max-width: 768px) {
             .hero {
@@ -329,6 +354,7 @@
     </style>
 </head>
 <body>
+    <a class="home-button" href="../" aria-label="Return to Dreaming Above Labs home">← Home</a>
     <div class="container">
         <!-- Hero Section -->
         <section class="hero">
@@ -409,4 +435,3 @@
     </div>
 </body>
 </html>
-
