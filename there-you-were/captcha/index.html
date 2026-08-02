@@ -7,7 +7,7 @@
     <title>There You Were — Human Check</title>
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'unsafe-inline'; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
     <link rel="stylesheet" href="../../assets/app-landing.css">
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=renderTurnstile&amp;render=explicit" async defer></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=renderTurnstile" defer></script>
     <style>
         html,body{min-height:100%}body{display:grid;place-items:center;padding:24px}.challenge{width:min(440px,100%);text-align:center}.challenge img{width:76px;border-radius:18px;box-shadow:0 18px 42px rgba(0,0,0,.35)}.challenge h1{font-size:clamp(2rem,8vw,3rem);line-height:1;margin:22px 0 12px}.challenge p{color:var(--muted);margin:0 auto 24px}.widget{min-height:70px;display:grid;place-items:center}.status{font-size:.84rem;margin-top:18px!important}
     </style>
@@ -17,11 +17,14 @@
         <img src="../assets/icon.png" alt="">
         <h1>One quick check.</h1>
         <p>Help us keep anonymous accounts human and spam out of the community.</p>
-        <div id="turnstile" class="widget" aria-label="Human verification"></div>
+        <div id="turnstile-container" class="widget" aria-label="Human verification"></div>
         <p id="status" class="status" role="status">Preparing a privacy-friendly check…</p>
     </main>
     <script>
         const statusElement = document.getElementById('status');
+        const loadTimeout = window.setTimeout(() => {
+            fail('The human check took too long to load. Please try again.');
+        }, 15000);
 
         function sendToApp(handler, value) {
             const bridge = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers[handler];
@@ -34,28 +37,33 @@
         }
 
         function renderTurnstile() {
+            window.clearTimeout(loadTimeout);
             const sitekey = new URLSearchParams(window.location.search).get('sitekey');
             if (!sitekey) {
                 fail('The human check is not configured.');
                 return;
             }
 
-            window.turnstile.render('#turnstile', {
-                sitekey,
-                action: 'anonymous-signup',
-                theme: 'dark',
-                size: 'flexible',
-                callback(token) {
-                    statusElement.textContent = 'Check complete. Returning to There You Were…';
-                    sendToApp('turnstileToken', token);
-                },
-                'error-callback'() {
-                    fail('The check could not be completed. Please try again.');
-                },
-                'expired-callback'() {
-                    statusElement.textContent = 'The check expired. Please complete it again.';
-                }
-            });
+            try {
+                window.turnstile.render('#turnstile-container', {
+                    sitekey,
+                    action: 'anonymous-signup',
+                    theme: 'dark',
+                    size: 'flexible',
+                    callback(token) {
+                        statusElement.textContent = 'Check complete. Returning to There You Were…';
+                        sendToApp('turnstileToken', token);
+                    },
+                    'error-callback'() {
+                        fail('The check could not be completed. Please try again.');
+                    },
+                    'expired-callback'() {
+                        statusElement.textContent = 'The check expired. Please complete it again.';
+                    }
+                });
+            } catch (error) {
+                fail('The human check could not start. Please try again.');
+            }
         }
     </script>
 </body>
